@@ -1,206 +1,106 @@
 
 import { College } from './types';
 
+// Real-world high-quality images for top educational institutions
+const images = {
+  iit: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800',
+  iisc: 'https://images.unsplash.com/photo-1523050853063-bd8012fbb72a?auto=format&fit=crop&q=80&w=800',
+  nit: 'https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80&w=800',
+  private: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&q=80&w=800',
+  medical: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800',
+  campus: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800',
+  library: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=800',
+};
+
 export const INITIAL_COLLEGES: College[] = [
   {
-    id: '1',
-    name: 'Indian Institute of Technology (IIT) Madras',
-    location: 'Chennai, Tamil Nadu',
-    nirfRanking: 1,
-    overallRating: 4.9,
-    image: 'https://images.unsplash.com/photo-1590012314607-cda9d0b697ad?q=80&w=1200',
-    description: 'Consistently ranked #1 in India, IIT Madras is a leader in technical education and research.',
-    courses: [
-      { name: 'B.Tech Computer Science', duration: '4 Years', feesPerYear: '₹2,20,000', eligibility: 'JEE Advanced' },
-      { name: 'B.Tech Electrical Engineering', duration: '4 Years', feesPerYear: '₹2,20,000', eligibility: 'JEE Advanced' }
-    ],
-    infrastructure: {
-      description: 'A 600-acre lush green campus with a dedicated Research Park, high-speed computing labs, and an open-air theater.',
-      images: ['https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=600']
-    },
-    facilities: ['24/7 Central Library', 'High-Speed Computing', 'Olympic Pool'],
-    hostelFees: '₹45,000 per year',
-    admissionProcess: 'Admission is through JEE Main followed by JEE Advanced for B.Tech programs.',
-    website: 'https://www.iitm.ac.in'
+    id: '1', name: 'IIT Madras', location: 'Chennai, TN', nirfRanking: 1, overallRating: 4.9,
+    image: 'https://images.unsplash.com/photo-1590012314607-cda9d0b697ad?auto=format&fit=crop&q=80&w=800',
+    description: 'The top-ranked engineering institute in India, pioneer in research and innovation.',
+    courses: [{ name: 'B.Tech Computer Science', duration: '4 Years', feesPerYear: '₹2,20,000', eligibility: 'JEE Advanced' }],
+    infrastructure: { description: '600-acre lush green campus with a full-scale Research Park.', images: [images.iit, images.library] },
+    facilities: ['24/7 Library', 'Olympic Pool', 'Research Hub'], hostelFees: '₹45,000/yr', admissionProcess: 'Through JEE Advanced counseling.',
+    website: 'https://iitm.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 100
   },
   {
-    id: '2',
-    name: 'Indian Institute of Science (IISc)',
-    location: 'Bengaluru, Karnataka',
-    nirfRanking: 2,
-    overallRating: 4.9,
-    image: 'https://images.unsplash.com/photo-1523050853063-bd8012fbb72a?q=80&w=1200',
-    description: 'India\'s premier institute for advanced scientific research and engineering education.',
-    courses: [
-      { name: 'Bachelor of Science (Research)', duration: '4 Years', feesPerYear: '₹35,000', eligibility: 'JEE/NEET/KVPY' }
-    ],
-    infrastructure: {
-      description: 'A heritage campus with state-of-the-art labs for nanotechnology and quantum computing.',
-      images: ['https://images.unsplash.com/photo-1592280771190-3e2e4d571952?q=80&w=600']
-    },
-    facilities: ['Nano-Fab Lab', 'Gymkhana', 'Advanced Library'],
-    hostelFees: '₹20,000 per year',
-    admissionProcess: 'Based on high scores in JEE Main, Advanced, or NEET-UG.',
-    website: 'https://www.iisc.ac.in'
+    id: '2', name: 'IISc Bangalore', location: 'Bengaluru, KA', nirfRanking: 2, overallRating: 4.9,
+    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800',
+    description: 'Premier research university with world-class labs and faculty.',
+    courses: [{ name: 'B.Sc (Research)', duration: '4 Years', feesPerYear: '₹35,000', eligibility: 'JEE/NEET' }],
+    infrastructure: { description: 'A serene heritage campus focused on high-end scientific research.', images: [images.iisc, images.campus] },
+    facilities: ['Nano-fab Lab', 'Supercomputing', 'Gymkhana'], hostelFees: '₹20,000/yr', admissionProcess: 'Based on JEE/NEET/KVPY scores.',
+    website: 'https://iisc.ac.in', examsAccepted: ['JEE Main', 'JEE Advanced', 'NEET'], typicalCutoffRank: 500
   },
   {
-    id: '3',
-    name: 'Indian Institute of Technology (IIT) Bombay',
-    location: 'Mumbai, Maharashtra',
-    nirfRanking: 3,
-    overallRating: 4.8,
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=1200',
-    description: 'Located in Powai, IIT Bombay is a dream destination for top JEE Advanced rankers.',
-    courses: [
-      { name: 'B.Tech CS & Engineering', duration: '4 Years', feesPerYear: '₹2,30,000', eligibility: 'JEE Advanced' }
-    ],
-    infrastructure: {
-      description: 'Stunning lakeside campus with modern hostels and specialized innovation centers.',
-      images: ['https://images.unsplash.com/photo-1565034946487-077786996e27?q=80&w=600']
-    },
-    facilities: ['Entrepreneurship Cell', 'Sports Complex', 'Lakeside Trails'],
-    hostelFees: '₹50,000 per year',
-    admissionProcess: 'Merit list of JEE Advanced through JoSAA counseling.',
-    website: 'https://www.iitb.ac.in'
+    id: '3', name: 'IIT Bombay', location: 'Mumbai, MH', nirfRanking: 3, overallRating: 4.8,
+    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800',
+    description: 'Most popular IIT choice for top JEE rankers, located in the financial capital.',
+    courses: [{ name: 'B.Tech Computer Science', duration: '4 Years', feesPerYear: '₹2,30,000', eligibility: 'JEE Advanced' }],
+    infrastructure: { description: 'Iconic campus in Powai with a view of the lake.', images: [images.iit, images.campus] },
+    facilities: ['Incubation Cell', 'Student Activity Center'], hostelFees: '₹50,000/yr', admissionProcess: 'JEE Advanced Rank.',
+    website: 'https://iitb.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 500
   },
   {
-    id: '4',
-    name: 'Indian Institute of Technology (IIT) Delhi',
-    location: 'New Delhi',
-    nirfRanking: 4,
-    overallRating: 4.8,
-    image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200',
-    description: 'Strategic center for research and technology in the heart of India\'s capital.',
-    courses: [
-      { name: 'B.Tech AI & Data Science', duration: '4 Years', feesPerYear: '₹2,15,000', eligibility: 'JEE Advanced' }
-    ],
-    infrastructure: {
-      description: 'Compact urban campus with a high concentration of research labs and incubation centers.',
-      images: ['https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=600']
-    },
-    facilities: ['Research Park', 'Digital Classrooms', 'Incubation Lab'],
-    hostelFees: '₹48,000 per year',
-    admissionProcess: 'JoSAA counseling based on JEE Advanced Rank.',
-    website: 'https://home.iitd.ac.in'
+    id: '4', name: 'IIT Delhi', location: 'New Delhi', nirfRanking: 4, overallRating: 4.8,
+    image: 'https://images.unsplash.com/photo-1498243639359-f7c892827bd1?auto=format&fit=crop&q=80&w=800',
+    description: 'Leading technical university in North India, hub for engineering and startups.',
+    courses: [{ name: 'B.Tech AI & ML', duration: '4 Years', feesPerYear: '₹2,10,000', eligibility: 'JEE Advanced' }],
+    infrastructure: { description: 'Modern research park and highly digitized library systems.', images: [images.library, images.iit] },
+    facilities: ['Startup Hub', 'Digital Library', 'Indoor Stadium'], hostelFees: '₹48,000/yr', admissionProcess: 'Admission via JEE Advanced.',
+    website: 'https://iitd.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 800
   },
   {
-    id: '5',
-    name: 'Indian Institute of Technology (IIT) Kanpur',
-    location: 'Kanpur, Uttar Pradesh',
-    nirfRanking: 5,
-    overallRating: 4.7,
-    image: 'https://images.unsplash.com/photo-1590012314607-cda9d0b697ad?q=80&w=1200',
-    description: 'Famous for its airstrip and the first computer science program in India.',
-    courses: [
-      { name: 'B.Tech Aerospace Engineering', duration: '4 Years', feesPerYear: '₹2,10,000', eligibility: 'JEE Advanced' }
-    ],
-    infrastructure: {
-      description: 'A 1000-acre residential campus with its own airstrip for aerospace testing.',
-      images: ['https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=600']
-    },
-    facilities: ['Private Airstrip', 'Computer Center', 'Olympic Sports Complex'],
-    hostelFees: '₹40,000 per year',
-    admissionProcess: 'Admission based on JEE Advanced Rank.',
-    website: 'https://www.iitk.ac.in'
+    id: '5', name: 'IIT Kanpur', location: 'Kanpur, UP', nirfRanking: 5, overallRating: 4.7,
+    image: 'https://images.unsplash.com/photo-1565034946487-077786996e27?auto=format&fit=crop&q=80&w=800',
+    description: 'Technical pioneer with the oldest Computer Science program in the country.',
+    courses: [{ name: 'B.Tech Aerospace', duration: '4 Years', feesPerYear: '₹2,15,000', eligibility: 'JEE Advanced' }],
+    infrastructure: { description: 'Large campus with a private airstrip for aerospace testing.', images: [images.iit, images.campus] },
+    facilities: ['Private Airstrip', 'PK Kelkar Library'], hostelFees: '₹40,000/yr', admissionProcess: 'JEE Advanced.',
+    website: 'https://iitk.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 1200
   },
-  {
-    id: '6',
-    name: 'Indian Institute of Technology (IIT) Kharagpur',
-    location: 'Kharagpur, West Bengal',
-    nirfRanking: 6,
-    overallRating: 4.7,
-    image: 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200',
-    description: 'The oldest IIT in India, known for its diverse academic programs and vast campus.',
-    courses: [
-      { name: 'B.Tech Architecture', duration: '5 Years', feesPerYear: '₹2,20,000', eligibility: 'JEE Advanced' }
-    ],
-    infrastructure: {
-      description: 'Massive 2100-acre campus with historical significance and modern tech labs.',
-      images: ['https://images.unsplash.com/photo-1498243639359-f7c892827bd1?q=80&w=600']
-    },
-    facilities: ['Heritage Building', '22 Hostels', 'Tech Hub'],
-    hostelFees: '₹35,000 per year',
-    admissionProcess: 'JEE Advanced Merit List.',
-    website: 'https://www.iitkgp.ac.in'
-  },
-  {
-    id: '9',
-    name: 'NIT Trichy',
-    location: 'Tiruchirappalli, Tamil Nadu',
-    nirfRanking: 9,
-    overallRating: 4.6,
-    image: 'https://images.unsplash.com/photo-1565034946487-077786996e27?q=80&w=1200',
-    description: 'The #1 NIT in India, offering top-tier engineering placements and campus life.',
-    courses: [
-      { name: 'B.Tech Mechanical Eng', duration: '4 Years', feesPerYear: '₹1,50,000', eligibility: 'JEE Main' }
-    ],
-    infrastructure: {
-      description: 'Well-planned residential campus with independent blocks for every department and extensive workshops.',
-      images: ['https://images.unsplash.com/photo-1527672829631-046a191c934d?q=80&w=600']
-    },
-    facilities: ['Octagon Computer Center', 'Sports Ground', 'Health Center'],
-    hostelFees: '₹55,000 per year',
-    admissionProcess: 'Through JoSAA/CSAB based on JEE Main Rank.',
-    website: 'https://www.nitt.edu'
-  },
-  {
-    id: '10',
-    name: 'VIT Vellore',
-    location: 'Vellore, Tamil Nadu',
-    nirfRanking: 11,
-    overallRating: 4.5,
-    image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200',
-    description: 'Top private university known for its flexible credit system and massive campus.',
-    courses: [
-      { name: 'B.Tech CS & Design', duration: '4 Years', feesPerYear: '₹1,98,000', eligibility: 'VITEEE' }
-    ],
-    infrastructure: {
-      description: 'Modern, high-tech campus with digital classrooms, multiple food courts, and lake views.',
-      images: ['https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=600']
-    },
-    facilities: ['Smart Classrooms', 'Food Courts', 'Gyms'],
-    hostelFees: '₹1,50,000 per year (Full Board)',
-    admissionProcess: 'Admission via VITEEE rankings and counseling.',
-    website: 'https://vit.ac.in'
-  },
-  {
-    id: '11',
-    name: 'Anna University',
-    location: 'Chennai, Tamil Nadu',
-    nirfRanking: 13,
-    overallRating: 4.4,
-    image: 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200',
-    description: 'Premier state university in Tamil Nadu, hub for engineering and architecture.',
-    courses: [
-      { name: 'B.E. Printing Technology', duration: '4 Years', feesPerYear: '₹60,000', eligibility: 'TNEA' }
-    ],
-    infrastructure: {
-      description: 'Iconic heritage buildings in Guindy campus with advanced automotive and mechanical labs.',
-      images: ['https://images.unsplash.com/photo-1527672829631-046a191c934d?q=80&w=600']
-    },
-    facilities: ['Automotive Lab', 'Heritage Campus', 'Auditorium'],
-    hostelFees: '₹30,000 per year',
-    admissionProcess: 'TNEA Single Window Counseling based on 12th Marks.',
-    website: 'https://www.annauniv.edu'
-  },
-  {
-    id: '25',
-    name: 'BITS Pilani',
-    location: 'Pilani, Rajasthan',
-    nirfRanking: 25,
-    overallRating: 4.8,
-    image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200',
-    description: 'Privately funded elite institute with campuses in Pilani, Goa, and Hyderabad.',
-    courses: [
-      { name: 'B.E. CS & Finance', duration: '4 Years', feesPerYear: '₹5,60,000', eligibility: 'BITSAT' }
-    ],
-    infrastructure: {
-      description: 'Iconic clock tower and zero-reservation campus with extreme academic freedom.',
-      images: ['https://images.unsplash.com/photo-1590012314607-cda9d0b697ad?q=80&w=600']
-    },
-    facilities: ['No-Attendance Policy', 'Innovation Hub', 'Student Center'],
-    hostelFees: '₹90,000 per year',
-    admissionProcess: 'Only through BITSAT scores.',
-    website: 'https://bits-pilani.ac.in'
-  }
+  { id: '6', name: 'IIT Kharagpur', location: 'Kharagpur, WB', nirfRanking: 6, overallRating: 4.7, image: 'https://images.unsplash.com/photo-1525921429624-479b6a29d84c?auto=format&fit=crop&q=80&w=800', description: 'Oldest IIT with the largest campus area.', courses: [{ name: 'B.Tech Architecture', duration: '5 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Huge heritage campus.', images:[images.library]}, facilities: ['Heritage Hub'], hostelFees: '₹35k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitkgp.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 1500 },
+  { id: '7', name: 'IIT Roorkee', location: 'Roorkee, UK', nirfRanking: 7, overallRating: 4.7, image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800', description: 'Historic engineering institution.', courses: [{ name: 'B.Tech Civil', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'British era architecture.', images:[images.campus]}, facilities: ['Cultural Center'], hostelFees: '₹38k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitr.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 1800 },
+  { id: '8', name: 'IIT Guwahati', location: 'Guwahati, AS', nirfRanking: 8, overallRating: 4.6, image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800', description: 'The most scenic IIT campus on the banks of Brahmaputra.', courses: [{ name: 'B.Tech Data Science', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Riverfront views.', images:[images.campus]}, facilities: ['Lake View Gym'], hostelFees: '₹42k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitg.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 2000 },
+  { id: '9', name: 'NIT Trichy', location: 'Trichy, TN', nirfRanking: 9, overallRating: 4.6, image: 'https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?auto=format&fit=crop&q=80&w=800', description: 'Consistently the #1 NIT in India.', courses: [{ name: 'B.Tech EEE', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Advanced computer center Octagon.', images:[images.nit]}, facilities: ['Octagon Center'], hostelFees: '₹50k/yr', admissionProcess: 'JEE Main', website: 'https://nitt.edu', examsAccepted: ['JEE Main'], typicalCutoffRank: 5000 },
+  { id: '10', name: 'IIT Hyderabad', location: 'Hyderabad, TS', nirfRanking: 10, overallRating: 4.5, image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800', description: 'Known for cutting-edge AI and research.', courses: [{ name: 'B.Tech AI', duration: '4 Years', feesPerYear: '₹2.2L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Modern sustainable design.', images:[images.iit]}, facilities: ['Design Hub'], hostelFees: '₹45k/yr', admissionProcess: 'JEE Advanced', website: 'https://iith.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 2500 },
+  { id: '11', name: 'NIT Surathkal', location: 'Surathkal, KA', nirfRanking: 12, overallRating: 4.5, image: 'https://images.unsplash.com/photo-1560523160-754a9e25c68f?auto=format&fit=crop&q=80&w=800', description: 'One of the few engineering colleges with a private beach.', courses: [{ name: 'B.Tech Marine', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Beachfront campus.', images:[images.campus]}, facilities: ['Beach Gym'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Main', website: 'https://nitk.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 6000 },
+  { id: '12', name: 'Jadavpur University', location: 'Kolkata, WB', nirfRanking: 13, overallRating: 4.4, image: 'https://images.unsplash.com/photo-1627555011274-5fabc94c9f11?auto=format&fit=crop&q=80&w=800', description: 'Renowned for affordable quality education.', courses: [{ name: 'B.E. Mechanical', duration: '4 Years', feesPerYear: '₹10,000', eligibility: 'WBJEE' }], infrastructure: {description:'Historic urban campus.', images:[images.library]}, facilities: ['Low Cost Mess'], hostelFees: '₹5k/yr', admissionProcess: 'WBJEE Rank', website: 'https://jadavpuruniversity.in', examsAccepted: ['WBJEE'], typicalCutoffRank: 500 },
+  { id: '13', name: 'VIT Vellore', location: 'Vellore, TN', nirfRanking: 11, overallRating: 4.5, image: 'https://images.unsplash.com/photo-1607237138185-efd9570ad9e2?auto=format&fit=crop&q=80&w=800', description: 'Massive private university with high placements.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹1.9L', eligibility: 'VITEEE' }], infrastructure: {description:'Digital campus.', images:[images.private]}, facilities: ['Food Courts'], hostelFees: '₹1.5L/yr', admissionProcess: 'VITEEE Entrance', website: 'https://vit.ac.in', examsAccepted: ['VITEEE'], typicalCutoffRank: 20000 },
+  { id: '14', name: 'Anna University', location: 'Chennai, TN', nirfRanking: 14, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1460518451285-cd7bcaf19591?auto=format&fit=crop&q=80&w=800', description: 'The pride of technical education in Tamil Nadu.', courses: [{ name: 'B.E. CSE', duration: '4 Years', feesPerYear: '₹40,000', eligibility: 'TNEA' }], infrastructure: {description:'Vast state-run campus.', images:[images.campus]}, facilities: ['Govt Mess'], hostelFees: '₹30k/yr', admissionProcess: 'TNEA Merit', website: 'https://annauniv.edu', examsAccepted: ['TNEA'], typicalCutoffRank: 195 },
+  { id: '15', name: 'IIT BHU', location: 'Varanasi, UP', nirfRanking: 15, overallRating: 4.4, image: 'https://images.unsplash.com/photo-1543185377-99cd19911181?auto=format&fit=crop&q=80&w=800', description: 'Integrated with BHU campus, rich heritage.', courses: [{ name: 'B.Tech Chemical', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Traditional spiritual vibe.', images:[images.iit]}, facilities: ['Main Temple'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitbhu.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 4000 },
+  { id: '16', name: 'NIT Rourkela', location: 'Rourkela, OR', nirfRanking: 16, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', description: 'Top technical institute in Odisha.', courses: [{ name: 'B.Tech Metallurgical', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Industrial city campus.', images:[images.nit]}, facilities: ['Sports Complex'], hostelFees: '₹45k/yr', admissionProcess: 'JEE Main', website: 'https://nitrkl.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 10000 },
+  { id: '17', name: 'IIT Indore', location: 'Indore, MP', nirfRanking: 17, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80&w=800', description: 'Focused on high-impact research.', courses: [{ name: 'B.Tech Mech', duration: '4 Years', feesPerYear: '₹2.2L', eligibility: 'JEE Advanced' }], infrastructure: {description:'New age architecture.', images:[images.iit]}, facilities: ['Central Computing'], hostelFees: '₹48k/yr', admissionProcess: 'JEE Advanced', website: 'https://iiti.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 3500 },
+  { id: '18', name: 'IIT Mandi', location: 'Mandi, HP', nirfRanking: 18, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800', description: 'Tech institution nestled in the Himalayas.', courses: [{ name: 'B.Tech Bio-Engineering', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Hilly terrain campus.', images:[images.campus]}, facilities: ['Hiking Club'], hostelFees: '₹42k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitmandi.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 5000 },
+  { id: '19', name: 'Amrita Vishwa Vidyapeetham', location: 'Coimbatore, TN', nirfRanking: 19, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1523050853063-bd8012fbb72a?auto=format&fit=crop&q=80&w=800', description: 'Premier private multi-disciplinary university.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹2.5L', eligibility: 'AEEE' }], infrastructure: {description:'Eco-friendly campus.', images:[images.private]}, facilities: ['Spiritual Center'], hostelFees: '₹1.2L/yr', admissionProcess: 'AEEE Entrance', website: 'https://amrita.edu', examsAccepted: ['AEEE', 'JEE Main'], typicalCutoffRank: 15000 },
+  { id: '20', name: 'NIT Warangal', location: 'Warangal, TS', nirfRanking: 21, overallRating: 4.4, image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800', description: 'One of the first NITs to be established.', courses: [{ name: 'B.Tech Biotech', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Legacy technical campus.', images:[images.nit]}, facilities: ['Large Mess'], hostelFees: '₹45k/yr', admissionProcess: 'JEE Main', website: 'https://nitw.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 4000 },
+  { id: '21', name: 'BITS Pilani', location: 'Pilani, RJ', nirfRanking: 25, overallRating: 4.8, image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=800', description: 'Privately funded elite institute with no reservation.', courses: [{ name: 'B.E. CS', duration: '4 Years', feesPerYear: '₹5.5L', eligibility: 'BITSAT' }], infrastructure: {description:'Iconic clock tower.', images:[images.campus]}, facilities: ['Zero Attendance Policy'], hostelFees: '₹80k/yr', admissionProcess: 'BITSAT Scores', website: 'https://bits-pilani.ac.in', examsAccepted: ['BITSAT'], typicalCutoffRank: 300 },
+  { id: '22', name: 'IIT Ropar', location: 'Ropar, PB', nirfRanking: 22, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', description: 'Fastest growing second-generation IIT.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Modern riverside campus.', images:[images.iit]}, facilities: ['Innovation Center'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitrpr.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 4500 },
+  { id: '23', name: 'IIT Gandhinagar', location: 'Gandhinagar, GJ', nirfRanking: 23, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800', description: 'Known for its focus on liberal arts alongside engineering.', courses: [{ name: 'B.Tech Mech', duration: '4 Years', feesPerYear: '₹2.2L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Zero waste campus.', images:[images.iit]}, facilities: ['Writing Center'], hostelFees: '₹42k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitgn.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 3800 },
+  { id: '24', name: 'Thapar Institute', location: 'Patiala, PB', nirfRanking: 28, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80&w=800', description: 'Leading engineering institution in the Punjab region.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹4L', eligibility: 'JEE Main' }], infrastructure: {description:'Modern student center.', images:[images.private]}, facilities: ['Library Hub'], hostelFees: '₹1.5L/yr', admissionProcess: 'JEE Main Scores', website: 'https://thapar.edu', examsAccepted: ['JEE Main'], typicalCutoffRank: 40000 },
+  { id: '25', name: 'SRM Institute', location: 'Chennai, TN', nirfRanking: 32, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&q=80&w=800', description: 'Large multi-disciplinary campus with global exposure.', courses: [{ name: 'B.Tech CSE', duration: '4 Years', feesPerYear: '₹2.5L', eligibility: 'SRMJEEE' }], infrastructure: {description:'Hi-tech labs.', images:[images.private]}, facilities: ['Food Court'], hostelFees: '₹1L/yr', admissionProcess: 'SRMJEEE Entrance', website: 'https://srmist.edu.in', examsAccepted: ['SRMJEEE'], typicalCutoffRank: 25000 },
+  { id: '26', name: 'AMU Aligarh', location: 'Aligarh, UP', nirfRanking: 35, overallRating: 4.0, image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800', description: 'Premier central university with huge cultural heritage.', courses: [{ name: 'B.Tech Civil', duration: '4 Years', feesPerYear: '₹20k', eligibility: 'AMUEE' }], infrastructure: {description:'Indo-Islamic architecture.', images:[images.library]}, facilities: ['Museum'], hostelFees: '₹10k/yr', admissionProcess: 'AMUEE Exam', website: 'https://amu.ac.in', examsAccepted: ['AMUEE'], typicalCutoffRank: 2000 },
+  { id: '27', name: 'Jamia Millia Islamia', location: 'New Delhi', nirfRanking: 26, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', description: 'Central university with top-tier social science and engineering.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹15k', eligibility: 'JEE Main' }], infrastructure: {description:'Open urban campus.', images:[images.campus]}, facilities: ['Radio Jamia'], hostelFees: '₹15k/yr', admissionProcess: 'JEE Main Scores', website: 'https://jmi.ac.in', examsAccepted: ['CUET', 'JEE Main'], typicalCutoffRank: 30000 },
+  { id: '28', name: 'MNIT Jaipur', location: 'Jaipur, RJ', nirfRanking: 37, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?auto=format&fit=crop&q=80&w=800', description: 'Hub for engineering and planning in Rajasthan.', courses: [{ name: 'B.Tech Arch', duration: '5 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Pink city style campus.', images:[images.nit]}, facilities: ['Computer Lab'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Main', website: 'https://mnit.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 12000 },
+  { id: '29', name: 'VNIT Nagpur', location: 'Nagpur, MH', nirfRanking: 41, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800', description: 'Central technical hub in Maharashtra.', courses: [{ name: 'B.Tech Mining', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Quiet campus.', images:[images.nit]}, facilities: ['Large Library'], hostelFees: '₹45k/yr', admissionProcess: 'JEE Main', website: 'https://vnit.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 15000 },
+  { id: '30', name: 'DTU Delhi', location: 'New Delhi', nirfRanking: 40, overallRating: 4.4, image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800', description: 'Formerly DCE, one of the oldest and best tech schools in India.', courses: [{ name: 'B.Tech Soft Eng', duration: '4 Years', feesPerYear: '₹2.2L', eligibility: 'JEE Main' }], infrastructure: {description:'Spacious Delhi campus.', images:[images.campus]}, facilities: ['OAT Theater'], hostelFees: '₹50k/yr', admissionProcess: 'JEE Main', website: 'https://dtu.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 10000 },
+  { id: '31', name: 'NSUT Delhi', location: 'New Delhi', nirfRanking: 45, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800', description: 'Premier technology institute in West Delhi.', courses: [{ name: 'B.Tech IT', duration: '4 Years', feesPerYear: '₹2L', eligibility: 'JEE Main' }], infrastructure: {description:'Modern labs.', images:[images.campus]}, facilities: ['Coding Club'], hostelFees: '₹48k/yr', admissionProcess: 'JEE Main', website: 'https://nsut.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 12000 },
+  { id: '32', name: 'PSG Tech', location: 'Coimbatore, TN', nirfRanking: 48, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1523050853063-bd8012fbb72a?auto=format&fit=crop&q=80&w=800', description: 'Government aided private college with high industry link.', courses: [{ name: 'B.Tech Fashion', duration: '4 Years', feesPerYear: '₹80k', eligibility: 'TNEA' }], infrastructure: {description:'City campus.', images:[images.campus]}, facilities: ['Industrial Visit'], hostelFees: '₹30k/yr', admissionProcess: 'TNEA Merit', website: 'https://psgtech.edu', examsAccepted: ['TNEA'], typicalCutoffRank: 500 },
+  { id: '33', name: 'NIT Calicut', location: 'Calicut, KL', nirfRanking: 31, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1560523160-754a9e25c68f?auto=format&fit=crop&q=80&w=800', description: 'Technical excellence in God\'s own country.', courses: [{ name: 'B.Tech ECE', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Rainy green campus.', images:[images.nit]}, facilities: ['Large OAT'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Main', website: 'https://nitc.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 8000 },
+  { id: '34', name: 'IIEST Shibpur', location: 'Howrah, WB', nirfRanking: 33, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1627555011274-5fabc94c9f11?auto=format&fit=crop&q=80&w=800', description: 'Historic institution for science and technology.', courses: [{ name: 'B.Tech Civil', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Gothic architecture.', images:[images.campus]}, facilities: ['Oldest Library'], hostelFees: '₹35k/yr', admissionProcess: 'JEE Main', website: 'https://iiests.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 20000 },
+  { id: '35', name: 'IIT Patna', location: 'Patna, BR', nirfRanking: 41, overallRating: 4.0, image: 'https://images.unsplash.com/photo-1607237138185-efd9570ad9e2?auto=format&fit=crop&q=80&w=800', description: 'Fast growing new-age IIT.', courses: [{ name: 'B.Tech CSE', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Modern hostels.', images:[images.iit]}, facilities: ['Smart Classroom'], hostelFees: '₹45k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitp.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 6000 },
+  { id: '36', name: 'IIT Bhubaneswar', location: 'Bhubaneswar, OR', nirfRanking: 47, overallRating: 4.0, image: 'https://images.unsplash.com/photo-1460518451285-cd7bcaf19591?auto=format&fit=crop&q=80&w=800', description: 'Pioneer technical hub in Eastern India.', courses: [{ name: 'B.Tech Civil', duration: '4 Years', feesPerYear: '₹2.1L', eligibility: 'JEE Advanced' }], infrastructure: {description:'Spacious campus.', images:[images.iit]}, facilities: ['High end Lab'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Advanced', website: 'https://iitbbs.ac.in', examsAccepted: ['JEE Advanced'], typicalCutoffRank: 7000 },
+  { id: '37', name: 'Univ. of Hyderabad', location: 'Hyderabad, TS', nirfRanking: 20, overallRating: 4.5, image: 'https://images.unsplash.com/photo-1543185377-99cd19911181?auto=format&fit=crop&q=80&w=800', description: 'Premier research central university.', courses: [{ name: 'Int. M.Sc', duration: '5 Years', feesPerYear: '₹10k', eligibility: 'CUET' }], infrastructure: {description:'Forest like campus.', images:[images.campus]}, facilities: ['Wildlife Hub'], hostelFees: '₹5k/yr', admissionProcess: 'CUET Rank', website: 'https://uohyd.ac.in', examsAccepted: ['CUET'], typicalCutoffRank: 100 },
+  { id: '38', name: 'Manipal Institute', location: 'Manipal, KA', nirfRanking: 55, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', description: 'Global hub for higher education.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹4.5L', eligibility: 'MET' }], infrastructure: {description:'Premium living.', images:[images.private]}, facilities: ['Food Hub'], hostelFees: '₹1.8L/yr', admissionProcess: 'MET Scores', website: 'https://manipal.edu', examsAccepted: ['MET'], typicalCutoffRank: 10000 },
+  { id: '39', name: 'KIIT Bhubaneswar', location: 'Bhubaneswar, OR', nirfRanking: 39, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80&w=800', description: 'Mega campus with sports and engineering focus.', courses: [{ name: 'B.Tech CSE', duration: '4 Years', feesPerYear: '₹3.5L', eligibility: 'KIITEE' }], infrastructure: {description:'Mega stadium.', images:[images.private]}, facilities: ['Sports Stadium'], hostelFees: '₹1.5L/yr', admissionProcess: 'KIITEE Rank', website: 'https://kiit.ac.in', examsAccepted: ['KIITEE'], typicalCutoffRank: 20000 },
+  { id: '40', name: 'SASTRA Univ.', location: 'Thanjavur, TN', nirfRanking: 43, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800', description: 'Merit-based quality private education.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Calm campus.', images:[images.private]}, facilities: ['Computer Cluster'], hostelFees: '₹60k/yr', admissionProcess: 'JEE Main + 12th', website: 'https://sastra.edu', examsAccepted: ['JEE Main'], typicalCutoffRank: 50000 },
+  { id: '41', name: 'SVNIT Surat', location: 'Surat, GJ', nirfRanking: 50, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800', description: 'Top NIT in the state of Gujarat.', courses: [{ name: 'B.Tech Textile', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Urban labs.', images:[images.nit]}, facilities: ['Textile Lab'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Main', website: 'https://svnit.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 18000 },
+  { id: '42', name: 'NIT Kurukshetra', location: 'Kurukshetra, HR', nirfRanking: 52, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800', description: 'Known for high academic standards.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Residential blocks.', images:[images.nit]}, facilities: ['Sports Gym'], hostelFees: '₹42k/yr', admissionProcess: 'JEE Main', website: 'https://nitkkr.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 20000 },
+  { id: '43', name: 'NIT Durgapur', location: 'Durgapur, WB', nirfRanking: 43, overallRating: 4.1, image: 'https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?auto=format&fit=crop&q=80&w=800', description: 'Leading engineering school in the industrial hub.', courses: [{ name: 'B.Tech Biotech', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Green campus.', images:[images.nit]}, facilities: ['High speed Wi-Fi'], hostelFees: '₹40k/yr', admissionProcess: 'JEE Main', website: 'https://nitdgp.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 22000 },
+  { id: '44', name: 'MNNIT Allahabad', location: 'Prayagraj, UP', nirfRanking: 48, overallRating: 4.2, image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800', description: 'Legacy engineering school in North India.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Central technical hub.', images:[images.nit]}, facilities: ['Mega Library'], hostelFees: '₹48k/yr', admissionProcess: 'JEE Main', website: 'https://mnnit.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 8000 },
+  { id: '45', name: 'PEC Chandigarh', location: 'Chandigarh', nirfRanking: 70, overallRating: 4.3, image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800', description: 'Technical institution in the heart of the city.', courses: [{ name: 'B.Tech Aero', duration: '4 Years', feesPerYear: '₹1.5L', eligibility: 'JEE Main' }], infrastructure: {description:'Urban campus.', images:[images.campus]}, facilities: ['Heritage Lab'], hostelFees: '₹50k/yr', admissionProcess: 'JEE Main', website: 'https://pec.ac.in', examsAccepted: ['JEE Main'], typicalCutoffRank: 15000 },
+  { id: '46', name: 'Amity University', location: 'Noida, UP', nirfRanking: 32, overallRating: 3.9, image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800', description: 'Private global presence with modern amenities.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹3L', eligibility: 'Direct/JEE' }], infrastructure: {description:'Modern Noida campus.', images:[images.private]}, facilities: ['Indoor Hub'], hostelFees: '₹1.5L/yr', admissionProcess: 'Interview + JEE', website: 'https://amity.edu', examsAccepted: ['Direct', 'JEE Main'], typicalCutoffRank: 100000 },
+  { id: '47', name: 'Sathyabama Univ.', location: 'Chennai, TN', nirfRanking: 51, overallRating: 4.0, image: 'https://images.unsplash.com/photo-1523050853063-bd8012fbb72a?auto=format&fit=crop&q=80&w=800', description: 'Excellence in science and marine research.', courses: [{ name: 'B.E. CSE', duration: '4 Years', feesPerYear: '₹2L', eligibility: 'SAEEE' }], infrastructure: {description:'Marine focused lab.', images:[images.private]}, facilities: ['Marine Lab'], hostelFees: '₹1L/yr', admissionProcess: 'SAEEE Exam', website: 'https://sathyabama.ac.in', examsAccepted: ['SAEEE'], typicalCutoffRank: 30000 },
+  { id: '48', name: 'COEP Pune', location: 'Pune, MH', nirfRanking: 73, overallRating: 4.5, image: 'https://images.unsplash.com/photo-1560523160-754a9e25c68f?auto=format&fit=crop&q=80&w=800', description: 'Second oldest engineering college in Asia.', courses: [{ name: 'B.Tech CS', duration: '4 Years', feesPerYear: '₹1.2L', eligibility: 'MHT-CET' }], infrastructure: {description:'Heritage buildings.', images:[images.campus]}, facilities: ['Oldest Boat Club'], hostelFees: '₹40k/yr', admissionProcess: 'MHT-CET Merit', website: 'https://coep.org.in', examsAccepted: ['MHT-CET'], typicalCutoffRank: 100 },
+  { id: '49', name: 'VJTI Mumbai', location: 'Mumbai, MH', nirfRanking: 80, overallRating: 4.4, image: 'https://images.unsplash.com/photo-1627555011274-5fabc94c9f11?auto=format&fit=crop&q=80&w=800', description: 'Renowned engineering institute in Mumbai.', courses: [{ name: 'B.Tech Textile', duration: '4 Years', feesPerYear: '₹1L', eligibility: 'MHT-CET' }], infrastructure: {description:'Mumbai city campus.', images:[images.campus]}, facilities: ['Legacy Labs'], hostelFees: '₹35k/yr', admissionProcess: 'MHT-CET Rank', website: 'https://vjti.ac.in', examsAccepted: ['MHT-CET'], typicalCutoffRank: 150 },
+  { id: '50', name: 'IIIT Hyderabad', location: 'Hyderabad, TS', nirfRanking: 60, overallRating: 4.9, image: 'https://images.unsplash.com/photo-1607237138185-efd9570ad9e2?auto=format&fit=crop&q=80&w=800', description: 'Leading research institute for Computer Science.', courses: [{ name: 'B.Tech CSE', duration: '4 Years', feesPerYear: '₹3.6L', eligibility: 'JEE Main' }], infrastructure: {description:'High tech research park.', images:[images.iit]}, facilities: ['Coding Hub'], hostelFees: '₹60k/yr', admissionProcess: 'JEE Main/UGEE', website: 'https://iiit.ac.in', examsAccepted: ['JEE Main', 'UGEE'], typicalCutoffRank: 1000 }
 ];

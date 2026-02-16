@@ -16,6 +16,9 @@ export interface College {
   hostelFees: string;
   admissionProcess: string;
   website: string;
+  // Added for prediction logic
+  examsAccepted: string[];
+  typicalCutoffRank?: number; // General category closing rank approx
 }
 
 export interface Course {
