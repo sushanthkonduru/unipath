@@ -16,9 +16,9 @@ export interface College {
   hostelFees: string;
   admissionProcess: string;
   website: string;
-  // Added for prediction logic
   examsAccepted: string[];
-  typicalCutoffRank?: number; // General category closing rank approx
+  typicalCutoffRank?: number; // Stores the approximate closing rank for general category
+  category: 'IIT' | 'NIT' | 'Medical' | 'Management' | 'Private' | 'University';
 }
 
 export interface Course {

@@ -25,13 +25,13 @@ const CollegeDetails: React.FC<CollegeDetailsProps> = ({ college, onClose }) => 
           </button>
           <div className="absolute bottom-6 left-8 text-white pr-8">
             <div className="flex items-center gap-3 mb-2">
-               <span className="bg-blue-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">NIRF #{college.nirfRanking}</span>
+               <span className="bg-blue-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">NIRF #{college.nirfRanking}</span>
                <span className="flex items-center text-amber-400 font-bold text-sm bg-black/20 px-2 py-1 rounded-lg backdrop-blur-sm">
                  <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
                  {college.overallRating}
                </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold">{college.name}</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">{college.name}</h2>
             <p className="opacity-90 flex items-center mt-2 text-lg">
               <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -50,6 +50,42 @@ const CollegeDetails: React.FC<CollegeDetailsProps> = ({ college, onClose }) => 
                 <p className="text-slate-600 leading-relaxed text-lg">{college.description}</p>
               </section>
 
+              <section className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  Admission & Cutoffs
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Exams Accepted</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {college.examsAccepted.map(exam => (
+                          <span key={exam} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold border border-blue-100">
+                            {exam}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    {college.typicalCutoffRank && (
+                      <div className="bg-slate-900 text-white p-4 rounded-2xl shadow-xl border border-slate-800">
+                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 mb-1">General Cutoff Rank</h4>
+                        <p className="text-2xl font-black">~{college.typicalCutoffRank.toLocaleString()}</p>
+                        <p className="text-[10px] text-slate-400 mt-1">*Approximate closing rank based on 2024 data</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Process Summary</h4>
+                    <p className="text-sm text-slate-600 italic leading-relaxed">{college.admissionProcess}</p>
+                  </div>
+                </div>
+              </section>
+
               <section>
                 <h3 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
                   <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,39 +101,6 @@ const CollegeDetails: React.FC<CollegeDetailsProps> = ({ college, onClose }) => 
                       <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                     </div>
                   ))}
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-2xl font-bold text-slate-800 mb-6">Courses & Fee Structure</h3>
-                <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
-                  <table className="w-full text-left">
-                    <thead className="bg-slate-50 text-slate-700 font-bold text-sm uppercase tracking-wider">
-                      <tr>
-                        <th className="px-6 py-4">Course Details</th>
-                        <th className="px-6 py-4">Duration</th>
-                        <th className="px-6 py-4">Yearly Fee</th>
-                        <th className="px-6 py-4">Entrance Exam</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {college.courses.map((course, i) => (
-                        <tr key={i} className="hover:bg-blue-50/30 transition-colors">
-                          <td className="px-6 py-4">
-                            <div className="font-bold text-slate-800">{course.name}</div>
-                            <div className="text-xs text-slate-400 mt-1 uppercase">Full Time</div>
-                          </td>
-                          <td className="px-6 py-4 text-slate-600">{course.duration}</td>
-                          <td className="px-6 py-4">
-                            <span className="text-blue-600 font-bold bg-blue-50 px-3 py-1 rounded-lg border border-blue-100">{course.feesPerYear}</span>
-                          </td>
-                          <td className="px-6 py-4">
-                            <span className="text-xs font-semibold px-2 py-1 bg-slate-100 text-slate-600 rounded uppercase">{course.eligibility}</span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
                 </div>
               </section>
             </div>
@@ -127,15 +130,15 @@ const CollegeDetails: React.FC<CollegeDetailsProps> = ({ college, onClose }) => 
               </div>
 
               <div className="bg-slate-900 p-8 rounded-3xl shadow-xl text-white">
-                <h4 className="text-xl font-bold mb-4">Join Admission</h4>
-                <p className="text-slate-400 text-sm mb-6 leading-relaxed">{college.admissionProcess}</p>
+                <h4 className="text-xl font-bold mb-4">Official Channel</h4>
+                <p className="text-slate-400 text-sm mb-6 leading-relaxed">Directly access the admission portal of {college.name} for official brochures and online applications.</p>
                 <a 
                   href={college.website} 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="block w-full text-center bg-blue-500 hover:bg-blue-400 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-blue-500/20"
                 >
-                  Apply Official Portal
+                  Visit Website ↗
                 </a>
               </div>
             </div>
