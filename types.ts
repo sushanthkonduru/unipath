@@ -17,7 +17,7 @@ export interface College {
   admissionProcess: string;
   website: string;
   examsAccepted: string[];
-  typicalCutoffRank?: number; // Stores the approximate closing rank for general category
+  typicalCutoffRank?: number;
   category: 'IIT' | 'NIT' | 'Medical' | 'Management' | 'Private' | 'University';
 }
 
@@ -26,6 +26,12 @@ export interface Course {
   duration: string;
   feesPerYear: string;
   eligibility: string;
+}
+
+export interface User {
+  name: string;
+  email: string;
+  signupDate?: string;
 }
 
 export interface GroundingSource {

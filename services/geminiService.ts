@@ -2,10 +2,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { AIResponse } from "../types";
 
-const API_KEY = process.env.API_KEY || "";
-
 export const getCollegeInsights = async (query: string): Promise<AIResponse> => {
-  const ai = new GoogleGenAI({ apiKey: API_KEY });
+  // Always create a new GoogleGenAI instance right before the call to ensure the latest API key is used.
+  // Use process.env.API_KEY directly as per the @google/genai guidelines.
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
   try {
     const response = await ai.models.generateContent({
@@ -29,6 +29,7 @@ export const getCollegeInsights = async (query: string): Promise<AIResponse> => 
       uri: chunk.web?.uri || "#"
     })) || [];
 
+    // The .text property is a getter that returns the extracted string output.
     return {
       text: response.text || "No information found.",
       sources: sources

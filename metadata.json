@@ -1,6 +1,6 @@
 {
-  "name": "Copy of UniPath India - College Discovery",
-  "description": "A comprehensive platform for 12th-grade students in India to find top 100 universities, compare fee structures, hostel details, and admission processes using real-time AI insights.",
+  "name": "UniPath India - College Discovery & Predictor",
+  "description": "A comprehensive platform for 12th-grade students in India to find top universities, compare fee structures, and predict admissions using AI insights and MongoDB Atlas.",
   "requestFramePermissions": [
     "geolocation"
   ]
